@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "author": "Arya Pamungkas",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 94.86,
+      "left": -147.1,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -19.5,
+      "left": 61.7,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 186.65,
+      "left": 94.6,
+      "rotate": 180,
+      "attrs": { "value": "10000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "ldr1:VCC", "red", [ "v67.05", "h336" ] ],
+    [ "ldr1:GND", "r1:1", "black", [ "v0" ] ],
+    [ "r1:2", "esp:GND.1", "black", [ "v67.2", "h-142.8" ] ],
+    [ "esp:34", "ldr1:AO", "yellow", [ "v19.05", "h211.2", "v-163.2", "h57.6" ] ]
+  ],
+  "dependencies": {}
+}
